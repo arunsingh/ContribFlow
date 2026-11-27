@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "Design examples only; not loaded or enforced by a live resolver",
+  "policy_refresh": "Resolve current repository rules at intake and before publication",
+  "profiles": [
+    {
+      "id": "generic-discovered",
+      "match": "Any explicitly authorized repository",
+      "discover": ["forge", "default branch", "contribution policy", "AI policy", "toolchain", "build graph", "required checks", "execution capabilities"],
+      "task_types": ["bug", "feature", "docs", "tests", "performance", "refactor", "build_ci"],
+      "on_unknown": "needs_environment_or_policy_decision",
+      "verification": ["problem_fit", "task_acceptance", "repository_required_checks", "independent_review"]
+    },
+    {
+      "id": "iggy-service-example",
+      "repository": "apache/iggy",
+      "task_types": ["protocol", "sdk", "server"],
+      "capabilities": ["rust_toolchain", "service_test_environment"],
+      "verification": ["active_architecture", "wire_compatibility", "cross_layer_behavior", "concurrency", "scope"]
+    },
+    {
+      "id": "clippy-compiler-example",
+      "repository": "rust-lang/rust-clippy",
+      "task_types": ["lint", "suggestion", "compiler_utility"],
+      "capabilities": ["repository_pinned_rust_compiler", "ui_test_runner"],
+      "verification": ["problem_fit", "live_consumer_or_approved_purpose", "ui", "rustfix_if_applicable", "msrv_if_applicable"],
+      "policy_resolution": "Current Clippy and adopted Rust policy, issue-specific restrictions, applicable reviewer arrangement",
+      "publication_requirements_candidates": ["contributor_self_review", "applicable_reviewer_arrangement", "human_authored_public_prose", "required_disclosure"]
+    },
+    {
+      "id": "vllm-inference-example",
+      "repository": "vllm-project/vllm",
+      "task_types": ["docs_config", "cpu_logic", "model", "kernel", "distributed", "performance"],
+      "capabilities_by_task": {
+        "docs_config": ["python_toolchain"],
+        "cpu_logic": ["python_toolchain", "compatible_cpu_runtime"],
+        "kernel": ["matching_accelerator", "matching_driver_runtime", "native_build_toolchain"],
+        "distributed": ["matching_accelerators", "multi_process_or_multi_node_executor", "rank_log_collector"],
+        "performance": ["controlled_hardware", "benchmark_runner", "repeated_measurements"]
+      },
+      "verification": ["problem_fit", "functional", "numerical_if_applicable", "performance_if_required", "hardware_coverage"],
+      "publication_requirements_candidates": ["contributor_review_and_validation", "required_disclosure_and_attribution", "authorized_signoff"]
+    }
+  ]
+}

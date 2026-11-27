@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "repository": "apache/iggy",
+  "issue": 3470,
+  "base_branch": "master",
+  "max_attempts": 4,
+  "publish_mode": "manual",
+  "historical_example": true,
+  "notice": "Historical handoff example, not current issue status or executable test configuration. Rediscover current paths, policy, eligibility and commands before live work.",
+  "required_checks": ["wire_compatibility", "sdk_timeout", "deferred_server", "empty_autocommit", "affected_builds", "scope_and_format"],
+  "acceptance": [
+    {"id": "AC1", "description": "Trailing timeout field preserves old-client behavior and rejects malformed partial fields", "checks": ["wire_compatibility"]},
+    {"id": "AC2", "description": "Existing immediate SDK API is preserved; checked Duration conversion and group partition timeout propagation work", "checks": ["sdk_timeout"]},
+    {"id": "AC3", "description": "Active server handles wait, wakeup and expiration without blocking request dispatch", "checks": ["deferred_server"]},
+    {"id": "AC4", "description": "Auto-commit happens only when messages are returned", "checks": ["empty_autocommit"]},
+    {"id": "AC5", "description": "Affected simulator and HTTP constructors compile with HTTP timeout behavior excluded", "checks": ["affected_builds"]},
+    {"id": "AC6", "description": "Diff respects current architecture, prohibited paths and formatting", "checks": ["scope_and_format"]}
+  ],
+  "exclusions": ["HTTP deferred polling", "Legacy server waiters", "Long benchmark/runbook artifacts"],
+  "forbidden_paths": ["core/server-ng/**", "scripts/poll-wait-timeout-comparison.md"],
+  "context_only_fields": ["historical_example", "notice", "exclusions", "forbidden_paths"],
+  "enforcement_notice": "The reference kernel hashes but does not enforce contextual path restrictions; a live scope-check adapter is required."
+}
